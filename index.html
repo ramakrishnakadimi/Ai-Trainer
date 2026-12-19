@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Trainer · Motion analysis</title>
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#baff59"/><path d="M7 23h6l5-12 5 18 4-11h6" stroke="#142521" fill="none" stroke-width="3" stroke-linejoin="round"/></svg>AI Trainer</div>
+<a href="https://github.com/ramakrishnakadimi/Ai-Trainer">Source code</a></div></header>
+<main class="wrap">
+<section class="bar title">
+<div><small>01 &nbsp; / &nbsp; MOTION ANALYSIS</small><h1>Exercise tracker</h1></div>
+<div class="tabs"><button id="demo" aria-pressed="true">Sample videos</button><button id="live" aria-pressed="false">My camera</button></div>
+</section>
+<section class="grid">
+<div class="player">
+<div id="stage">
+<video playsinline muted preload="auto" id="video"></video>
+<canvas id="pose" aria-hidden="true"></canvas>
+<div id="badge">SAMPLE</div><button id="overlay" aria-pressed="true">● &nbsp; Skeleton</button>
+<button id="big" aria-label="Play sample">▶︎</button>
+<div id="prompt" hidden></div>
+</div>
+<div id="playback" class="bar controls"><button id="play" aria-label="Play or pause">▶︎</button><span id="time">0:00</span><input aria-label="Seek video" type="range" id="seek" min="0" max="1000" value="0"><span id="end">0:00</span>
+<select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+</div>
+<aside>
+<div class="bar"><small>SESSION</small><button id="reset">↺ &nbsp; Reset</button></div>
+<select id="exercise" aria-label="Select exercise"></select>
+<div class="metrics"><div><label>Repetitions</label><strong id="count">00</strong></div><div><label id="joint">Knee angle</label><strong id="angle">—</strong></div></div>
+<div class="bar"><b id="phase">Ready</b><span id="percent">0% bend</span></div>
+<progress max="100" value="0" id="bend" aria-label="Bend progress"></progress>
+<div class="bar trace"><label>Angle history</label><span id="side">Left knee</span></div>
+<canvas id="chart" width="700" height="144" aria-label="Joint angle over time"></canvas>
+<button hidden id="camera">Start camera</button>
+</aside>
+</section>
+<p id="hint" role="status"></p>
+<details><summary>How are reps counted?</summary>
+<p>A rep starts with a straight joint, reaches the bend threshold and finishes when the joint straightens again. Losing sight of the joint cancels a partial rep. Bend percentage measures the selected angle range, not exercise quality.</p><p id="threshold"></p>
+<p>Sample videos replay saved MediaPipe landmarks. The graph shows the measured angle, with a dot at each completed rep. Camera mode estimates landmarks on your device and shows the last few seconds of movement.</p></details>
+<footer class="bar"><span>Built by <a href="https://github.com/ramakrishnakadimi">Baby Ramakrishna Kadimi</a></span><span>Python &nbsp; / &nbsp; OpenCV &nbsp; / &nbsp; MediaPipe</span></footer>
+</main><script src="web/app.js"></script>
+</body></html>

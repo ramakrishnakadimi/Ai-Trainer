@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+:root{--dark:#102723;--green:#baff59;--muted:#526761;--rule:#dce5df}
+body{margin:0;background:#f3f6f3;color:var(--dark);font:16px/1.5 Arial,sans-serif}
+.wrap{width:min(1140px,92%);margin:auto}
+.bar,.brand,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{background:var(--dark);color:white;padding:18px 0}
+.brand{font-size:23px;font-weight:700;letter-spacing:-1px}
+a{color:inherit;text-decoration:none;font-weight:bold;font-size:14px}
+a:hover{text-decoration:underline}
+button,select{font:inherit;font-weight:600;cursor:pointer;border:none;background:none;color:inherit;font-size:14px;border-radius:10px;padding:9px 12px}
+button:hover,select:hover{filter:brightness(.92);text-decoration:underline}
+:focus-visible{outline:3px solid #168cdd;outline-offset:2px}
+[hidden]{display:none!important}
+.title{margin:38px 0 26px}
+small{font:700 12px monospace;color:#407061;letter-spacing:1.6px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.13;letter-spacing:-2.5px;margin:6px 0 0}
+.tabs{background:#e1e9e3;padding:4px;border-radius:13px;gap:4px}
+.tabs button{padding:11px 18px}
+.tabs [aria-pressed=true]{background:var(--dark);color:white}
+.grid{display:grid;grid-template-columns:minmax(0,1.87fr) minmax(340px,1fr);gap:22px}
+.player,aside{overflow:hidden;border-radius:22px}
+.player{background:#0c1b19;color:white;display:flex;flex-direction:column;min-width:0}
+#stage{position:relative;flex:1;min-height:360px;aspect-ratio:16/9;width:100%}
+video,#pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#pose{pointer-events:none}
+#overlay,#badge{position:absolute;top:16px;background:#0b1d1ad9;color:white;border-radius:22px;font:600 12px Arial;padding:9px 14px}
+#badge{left:16px;letter-spacing:1px}
+#overlay{right:16px}
+#overlay[aria-pressed=true]{color:var(--green)}
+#big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--green);color:var(--dark);border-radius:50%;font-size:23px;width:64px;height:64px;padding-left:17px;box-shadow:0 5px 30px #0004}
+#prompt{position:absolute;inset:20%;display:grid;place-items:center;text-align:center;color:white;font-size:18px}
+.controls{padding:12px 18px;font:13px monospace;background:#142b27}
+.controls button,.controls select{background:#28423e;font-family:Arial}
+#play{width:40px;color:var(--green)}
+input{accent-color:var(--green);width:100%;min-width:20px;cursor:pointer}
+aside{background:white;border:1px solid var(--rule);padding:22px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#reset{color:#47615b;padding:4px}
+#exercise{border:1px solid #ccd9d4;background:#f6f9f7;font-size:16px;width:100%;padding:14px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;margin:10px 0}
+.metrics div+div{border-left:1px solid var(--rule);padding-left:20px}
+label,#side,#percent{color:var(--muted);font-size:14px}
+strong{display:block;font-size:clamp(42px,4.4vw,60px);letter-spacing:-3px;font-variant-numeric:tabular-nums;line-height:1.18}
+#count{color:#08755a}
+progress{width:100%;border:0;appearance:none;height:9px;border-radius:12px;overflow:hidden;background:#e6efea;accent-color:#078563}
+progress::-webkit-progress-bar{background:#e6efea}
+progress::-webkit-progress-value{background:#078563}
+.trace{border-top:1px solid var(--rule);padding-top:18px;margin-top:9px}
+#chart{width:100%;background:#f1f7f3;border-radius:12px}
+#camera{background:var(--green);padding:13px}
+#hint,details p,footer{color:var(--muted);font-size:14px}
+#hint{margin:18px 0 24px}
+details{border-block:1px solid #d3dfd9;padding:17px 0}
+summary{cursor:pointer;font-weight:600}
+footer{padding:23px 0;flex-wrap:wrap}
+@media(max-width:810px){.grid{grid-template-columns:1fr;gap:14px}.title{align-items:flex-start;flex-direction:column;margin:24px 0 18px}.tabs{width:100%}.tabs button{flex:1;padding:10px 2px}#stage{min-height:0;flex:none;aspect-ratio:16/10}.portrait #stage{aspect-ratio:4/5;max-height:55vh}.controls{gap:6px;padding:10px}aside{padding:16px 20px;gap:9px}.metrics{margin:2px 0}#chart{max-height:90px}#big{width:46px;height:46px;font-size:17px}#badge,#overlay{top:9px;font-size:10px;padding:7px 10px}#badge{left:9px}#overlay{right:9px}}

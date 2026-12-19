@@ -2,6 +2,18 @@
 
 A Python exercise tracker that counts arm curls and lower-body movements from a webcam or a video. OpenCV displays the tracked joints, movement progress, frame rate and completed repetitions. MediaPipe Pose estimates landmarks locally.
 
+## [Open the interactive demo](https://ramakrishnakadimi.github.io/Ai-Trainer/)
+
+Choose **Sample videos** to replay two squat clips without camera access or installation. Seek, slow down playback, or switch the skeleton overlay off to compare the footage with the angle graph. The outdoor clip has six full cycles and the slow-tempo clip has five.
+
+**My camera** supports squats and arm curls on HTTPS or localhost. The browser downloads MediaPipe Tasks Vision and the lite pose model, then processes frames locally. No video is uploaded. Use **Stop camera** to end the session.
+
+### Browser implementation
+
+The sample player reads per-frame joint coordinates extracted by MediaPipe Pose. JavaScript calculates the angles and counts from the start of each clip so seeking preserves the correct count. The outdoor left knee uses 160°/173° and the slow-tempo right knee uses 150°/170° for bent/extended. The live camera uses 130°/165° for a side-view squat and 70°/150° for a curl. These camera-specific settings differ from the desktop demo.
+
+For local development, run `python3 -m http.server 8000` from the repository root and open http://localhost:8000/. To regenerate both sets of sample coordinates with the Python dependencies below, run `python -m web.analyze 4 5`.
+
 ## Try the included video
 
 Use Python 3.11 or 3.12. The pinned MediaPipe release provides the legacy Pose API used here. In Terminal, from the project root on macOS or Linux, run the following commands. Substitute `python3.11` if needed.
